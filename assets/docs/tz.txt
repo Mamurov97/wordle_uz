@@ -1,0 +1,101 @@
+🧩 Texnik topshiriq (ТТ)
+Loyiha nomi: WordleUz — o‘zbekcha Wordle o‘yini
+
+🎯 Maqsad
+Foydalanuvchilarga o‘zbek tilidagi so‘zlar asosida “Wordle” uslubidagi so‘z topish o‘yinini o‘ynash imkonini beruvchi mobil ilova yaratish.
+
+🧱 Texnologiyalar
+- Flutter
+- Dart
+- Riverpod (State management)
+- go_router (Navigatsiya)
+- Dio (API bilan ishlash)
+- Supabase (Auth, Database, Realtime, Storage)
+- Freezed, JsonSerializable (model generatorlar)
+- Flutter Hooks
+- intl (lokalizatsiya)
+- Flutter Lints / Very Good Analysis
+
+⚙️ Arxitektura (Clean Architecture + DDD)
+lib/
+ ├── src/
+ │    ├── core/
+ │    │    ├── errors/
+ │    │    ├── usecases/
+ │    │    ├── utils/
+ │    │    ├── constants/
+ │    │    └── theme/
+ │    ├── features/
+ │    │    ├── auth/
+ │    │    ├── game/
+ │    │    └── leaderboard/
+ │    └── app/
+ │         ├── router/
+ │         ├── localization/
+ │         └── app.dart
+ └── main.dart
+
+🧠 Domain
+Entities: User, Word, Level, GameResult
+Value Objects: PhoneNumber, PlayerName, WordGuess
+Repositories: AuthRepository, GameRepository, LeaderboardRepository
+Use Cases: SignInWithPhone, GetTodayWord, SubmitGuess, GetUserStats, GetLeaderboard
+
+🎮 O‘yin logikasi
+- 5 daraja, har birida 50 ta so‘z
+- Har bir o‘yinda 6 ta urinish
+- Harflar holati (yashil/sariq/kulrang)
+- Natijalar game_results jadvalida saqlanadi
+- Keyingi level faqat oldingi bitganda ochiladi
+
+👤 Foydalanuvchi funksiyalari
+- Telefon raqami orqali auth (ixtiyoriy)
+- Ism-familya kiritish (profil uchun)
+- Guest sifatida o‘ynash
+- Profil to‘ldirilgan bo‘lsa – reytingda ishtirok
+
+🏆 Reyting (leaderboard)
+- Faqat ism-familya va telefon raqami bor foydalanuvchilar uchun
+- total_score asosida tartiblanadi
+- Supabase RPC orqali hisoblanadi
+
+🌗 Qo‘shimcha
+- Dark/Light mode
+- Statistikalar
+- Uzbekcha klaviatura (O‘, G‘, Sh, Ch, Q)
+- Responsive dizayn
+- Local cache (Hive / SharedPreferences)
+- Realtime Leaderboard (Supabase Realtime)
+
+🧩 Navigatsiya
+/ - SplashPage
+/auth - AuthPage
+/home - HomePage (darajalar)
+/game/:levelId - GamePage
+/leaderboard - LeaderboardPage
+/profile - ProfilePage
+
+🧱 Supabase jadvalari
+users(id, phone, full_name, created_at)
+words(id, word, level)
+game_results(id, user_id, word, attempts, success, created_at)
+leaderboard(user_id, full_name, total_score, last_played)
+
+🧪 Testlash
+- Unit test (usecase, repository)
+- Widget test (GamePage, LeaderboardPage)
+- Integration test (Supabase bilan)
+
+🧰 Ish bosqichlari
+1. Arxitektura va Supabase ulanishi
+2. Auth moduli
+3. Game moduli
+4. Leaderboard va Profil
+5. Caching va Dark mode
+6. Test va optimizatsiya
+
+⚠️ Tavsiyalar
+- build_runner avtomatlashtirish
+- Har feature uchun README.md
+- Supabase Studio orqali so‘zlar boshqaruvi
+- O‘yin algoritmini core/game_logic ichida saqlash
